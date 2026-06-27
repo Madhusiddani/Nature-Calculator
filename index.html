@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="nature">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NaturaCalc Pro — Your Ultimate Student Study Companion</title>
+  <meta name="description" content="NaturaCalc Pro is a premium scientific calculator and student productivity dashboard with Pomodoro timer, music player, todo list, formula book, and more." />
+  <meta name="keywords" content="scientific calculator, pomodoro timer, study tools, productivity, student dashboard" />
+  <meta name="author" content="NaturaCalc Pro" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated Background -->
+  <div class="bg-canvas" id="bgCanvas">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+    <div class="sun-glow"></div>
+    <div class="leaves-container" id="leavesContainer"></div>
+    <div class="particles-container" id="particlesContainer"></div>
+  </div>
+
+  <!-- Main App Wrapper -->
+  <div class="app-wrapper" id="appWrapper">
+
+    <!-- ============================================================ -->
+    <!-- LEFT SIDEBAR -->
+    <!-- ============================================================ -->
+    <aside class="sidebar sidebar-left glass-panel" id="sidebarLeft">
+
+      <!-- Logo -->
+      <div class="logo-section">
+        <div class="logo-icon">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="18" fill="url(#logoGrad)"/>
+            <path d="M18 8 C12 8 8 13 8 18 C8 24 13 28 18 28 C23 28 28 24 28 18" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M18 8 C22 12 26 15 26 18" stroke="white" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
+            <circle cx="18" cy="18" r="3" fill="white"/>
+            <path d="M14 14 Q18 10 22 14" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="36" y2="36">
+                <stop offset="0%" stop-color="#22c55e"/>
+                <stop offset="100%" stop-color="#16a34a"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">NaturaCalc</span>
+          <span class="logo-pro">PRO</span>
+        </div>
+      </div>
+
+      <!-- Greeting -->
+      <div class="greeting-card glass-card" id="greetingCard">
+        <div class="greeting-icon" id="greetingIcon">🌅</div>
+        <div class="greeting-text">
+          <span class="greeting-msg" id="greetingMsg">Good Morning!</span>
+          <span class="greeting-date" id="greetingDate">Loading...</span>
+        </div>
+      </div>
+
+      <!-- Digital Clock -->
+      <div class="clock-card glass-card">
+        <div class="clock-display" id="clockDisplay">00:00:00</div>
+        <div class="clock-date" id="clockDate">Loading date...</div>
+        <div class="clock-day" id="clockDay">---</div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="sidebar-nav" id="sidebarNav">
+        <div class="nav-label">Tools</div>
+        <button class="nav-item active" data-panel="calculator" id="nav-calculator">
+          <i class="fas fa-calculator"></i><span>Calculator</span>
+        </button>
+        <button class="nav-item" data-panel="pomodoro" id="nav-pomodoro">
+          <i class="fas fa-clock"></i><span>Pomodoro</span>
+        </button>
+        <button class="nav-item" data-panel="music" id="nav-music">
+          <i class="fas fa-music"></i><span>Study Music</span>
+        </button>
+        <button class="nav-item" data-panel="stopwatch" id="nav-stopwatch">
+          <i class="fas fa-stopwatch"></i><span>Stopwatch</span>
+        </button>
+        <button class="nav-item" data-panel="countdown" id="nav-countdown">
+          <i class="fas fa-hourglass-half"></i><span>Countdown</span>
+        </button>
+
+        <div class="nav-label" style="margin-top:12px;">Study</div>
+        <button class="nav-item" data-panel="todo" id="nav-todo">
+          <i class="fas fa-check-circle"></i><span>To-Do List</span>
+        </button>
+        <button class="nav-item" data-panel="notes" id="nav-notes">
+          <i class="fas fa-sticky-note"></i><span>Sticky Notes</span>
+        </button>
+        <button class="nav-item" data-panel="formulas" id="nav-formulas">
+          <i class="fas fa-flask"></i><span>Formula Book</span>
+        </button>
+        <button class="nav-item" data-panel="converter" id="nav-converter">
+          <i class="fas fa-exchange-alt"></i><span>Unit Converter</span>
+        </button>
+        <button class="nav-item" data-panel="tracker" id="nav-tracker">
+          <i class="fas fa-chart-line"></i><span>Study Tracker</span>
+        </button>
+        <button class="nav-item" data-panel="calendar" id="nav-calendar">
+          <i class="fas fa-calendar-alt"></i><span>Calendar</span>
+        </button>
+      </nav>
+
+      <!-- Theme Switcher -->
+      <div class="theme-switcher glass-card">
+        <div class="theme-label"><i class="fas fa-palette"></i> Theme</div>
+        <div class="theme-options">
+          <button class="theme-btn active" data-theme="nature" title="Nature Green" style="background:linear-gradient(135deg,#22c55e,#16a34a)"></button>
+          <button class="theme-btn" data-theme="ocean" title="Ocean Blue" style="background:linear-gradient(135deg,#0ea5e9,#0284c7)"></button>
+          <button class="theme-btn" data-theme="dark-forest" title="Dark Forest" style="background:linear-gradient(135deg,#166534,#052e16)"></button>
+          <button class="theme-btn" data-theme="sunset" title="Sunset" style="background:linear-gradient(135deg,#f97316,#dc2626)"></button>
+          <button class="theme-btn" data-theme="night" title="Night Mode" style="background:linear-gradient(135deg,#4f46e5,#1e1b4b)"></button>
+        </div>
+      </div>
+
+      <!-- Daily Quote -->
+      <div class="quote-card glass-card" id="quoteCard">
+        <div class="quote-icon">💬</div>
+        <p class="quote-text" id="quoteText">Loading quote...</p>
+        <span class="quote-author" id="quoteAuthor">— Author</span>
+        <button class="quote-refresh" id="quoteRefresh" title="New Quote"><i class="fas fa-sync-alt"></i></button>
+      </div>
+
+    </aside>
+
+    <!-- ============================================================ -->
+    <!-- CENTER — MAIN CONTENT -->
+    <!-- ============================================================ -->
+    <main class="main-content" id="mainContent">
+
+      <!-- SCIENTIFIC CALCULATOR -->
+      <section class="panel active" id="panel-calculator">
+        <div class="panel-header">
+          <h1 class="panel-title"><i class="fas fa-calculator"></i> Scientific Calculator</h1>
+          <div class="calc-controls">
+            <button class="ctrl-btn" id="degRadBtn" title="Toggle DEG/RAD">DEG</button>
+            <button class="ctrl-btn" id="copyResultBtn" title="Copy Result"><i class="fas fa-copy"></i></button>
+            <button class="ctrl-btn" id="historyToggle" title="History"><i class="fas fa-history"></i></button>
+          </div>
+        </div>
+
+        <div class="calculator-wrapper">
+          <!-- Display -->
+          <div class="calc-display glass-card">
+            <div class="calc-expression" id="calcExpression"></div>
+            <div class="calc-result" id="calcResult">0</div>
+            <div class="calc-memory" id="calcMemory"></div>
+          </div>
+
+          <!-- History Panel -->
+          <div class="history-panel glass-card" id="historyPanel" style="display:none">
+            <div class="history-header">
+              <span>Calculation History</span>
+              <button id="clearHistory"><i class="fas fa-trash"></i></button>
+            </div>
+            <div class="history-list" id="historyList"></div>
+          </div>
+
+          <!-- Memory Row -->
+          <div class="memory-row">
+            <button class="mem-btn" id="mcBtn">MC</button>
+            <button class="mem-btn" id="mrBtn">MR</button>
+            <button class="mem-btn" id="mpBtn">M+</button>
+            <button class="mem-btn" id="mmBtn">M−</button>
+            <button class="mem-btn" id="msBtn">MS</button>
+          </div>
+
+          <!-- Scientific Grid -->
+          <div class="calc-grid scientific-grid">
+            <!-- Row 1: Scientific -->
+            <button class="calc-btn sci" data-action="sin">sin</button>
+            <button class="calc-btn sci" data-action="cos">cos</button>
+            <button class="calc-btn sci" data-action="tan">tan</button>
+            <button class="calc-btn sci" data-action="asin">sin⁻¹</button>
+            <button class="calc-btn sci" data-action="acos">cos⁻¹</button>
+            <button class="calc-btn sci" data-action="atan">tan⁻¹</button>
+
+            <!-- Row 2 -->
+            <button class="calc-btn sci" data-action="sinh">sinh</button>
+            <button class="calc-btn sci" data-action="cosh">cosh</button>
+            <button class="calc-btn sci" data-action="tanh">tanh</button>
+            <button class="calc-btn sci" data-action="log">log</button>
+            <button class="calc-btn sci" data-action="ln">ln</button>
+            <button class="calc-btn sci" data-action="sqrt">√</button>
+
+            <!-- Row 3 -->
+            <button class="calc-btn sci" data-action="cbrt">∛</button>
+            <button class="calc-btn sci" data-action="square">x²</button>
+            <button class="calc-btn sci" data-action="cube">x³</button>
+            <button class="calc-btn sci" data-action="pow">xʸ</button>
+            <button class="calc-btn sci" data-action="nthRoot">ⁿ√x</button>
+            <button class="calc-btn sci" data-action="reciprocal">1/x</button>
+
+            <!-- Row 4 -->
+            <button class="calc-btn sci" data-action="abs">|x|</button>
+            <button class="calc-btn sci" data-action="factorial">n!</button>
+            <button class="calc-btn sci" data-action="pi">π</button>
+            <button class="calc-btn sci" data-action="euler">e</button>
+            <button class="calc-btn sci" data-action="exp">EXP</button>
+            <button class="calc-btn sci" data-action="random">RND</button>
+
+            <!-- Row 5 -->
+            <button class="calc-btn sci" data-action="floor">⌊x⌋</button>
+            <button class="calc-btn sci" data-action="ceil">⌈x⌉</button>
+            <button class="calc-btn sci" data-action="round">RND°</button>
+            <button class="calc-btn sci" data-action="percent">%</button>
+            <button class="calc-btn sci" data-action="openParen">(</button>
+            <button class="calc-btn sci" data-action="closeParen">)</button>
+          </div>
+
+          <!-- Basic Grid -->
+          <div class="calc-grid basic-grid">
+            <button class="calc-btn op danger" data-action="ac">AC</button>
+            <button class="calc-btn op warning" data-action="del">⌫</button>
+            <button class="calc-btn op" data-action="mod">mod</button>
+            <button class="calc-btn op operator" data-action="divide">÷</button>
+
+            <button class="calc-btn num" data-action="7">7</button>
+            <button class="calc-btn num" data-action="8">8</button>
+            <button class="calc-btn num" data-action="9">9</button>
+            <button class="calc-btn op operator" data-action="multiply">×</button>
+
+            <button class="calc-btn num" data-action="4">4</button>
+            <button class="calc-btn num" data-action="5">5</button>
+            <button class="calc-btn num" data-action="6">6</button>
+            <button class="calc-btn op operator" data-action="subtract">−</button>
+
+            <button class="calc-btn num" data-action="1">1</button>
+            <button class="calc-btn num" data-action="2">2</button>
+            <button class="calc-btn num" data-action="3">3</button>
+            <button class="calc-btn op operator" data-action="add">+</button>
+
+            <button class="calc-btn num" data-action="plusminus">±</button>
+            <button class="calc-btn num" data-action="0">0</button>
+            <button class="calc-btn num" data-action="decimal">.</button>
+            <button class="calc-btn op equals" data-action="equals">=</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- POMODORO TIMER -->
+      <section class="panel" id="panel-pomodoro">
+        <div class="panel-header">
+          <h2 class="panel-title"><i class="fas fa-clock"></i> Pomodoro Timer</h2>
+        </div>
+        <div class="pomodoro-wrapper glass-card">
+          <div class="pomodoro-tabs">
+            <button class="pomo-tab active" data-mode="focus" id="pomoFocus">Focus</button>
+            <button class="pomo-tab" data-mode="short" id="pomoShort">Short Break</button>
+            <button class="pomo-tab" data-mode="long" id="pomoLong">Long Break</button>
+          </div>
+          <div class="pomo-circle-container">
+            <svg class="pomo-svg" viewBox="0 0 200 200">
+              <circle class="pomo-track" cx="100" cy="100" r="85"/>
+              <circle class="pomo-progress" id="pomoProgress" cx="100" cy="100" r="85" stroke-dasharray="534" stroke-dashoffset="0"/>
+            </svg>
+            <div class="pomo-center">
+              <div class="pomo-time" id="pomoTime">25:00</div>
+              <div class="pomo-label" id="pomoLabel">Focus Time</div>
+            </div>
+          </div>
+          <div class="pomo-controls">
+            <button class="pomo-btn secondary" id="pomoReset"><i class="fas fa-redo"></i></button>
+            <button class="pomo-btn primary" id="pomoStart"><i class="fas fa-play"></i> Start</button>
+            <button class="pomo-btn secondary" id="pomoSkip"><i class="fas fa-forward"></i></button>
+          </div>
+          <div class="pomo-stats">
+            <div class="pomo-stat">
+              <span class="pomo-stat-val" id="pomoSessions">0</span>
+              <span class="pomo-stat-label">Sessions</span>
+            </div>
+            <div class="pomo-stat">
+              <span class="pomo-stat-val" id="pomoFocusTime">0m</span>
+              <span class="pomo-stat-label">Focus Time</span>
+            </div>
+            <div class="pomo-stat">
+              <span class="pomo-stat-val" id="pomoStreak">0🔥</span>
+              <span class="pomo-stat-label">Streak</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDY MUSIC -->
+      <section class="panel" id="panel-music">
+        <div class="panel-header">
+          <h2 class="panel-title"><i class="fas fa-music"></i> Study Music</h2>
+        </div>
+        <div class="music-wrapper">
+          <!-- Album Art -->
+          <div class="music-album glass-card" id="musicAlbum">
+            <div class="album-art" id="albumArt">
+              <div class="album-vinyl" id="albumVinyl">
+                <div class="vinyl-center"></div>
+                <div class="vinyl-rings"></div>
+              </div>
+              <div class="album-waves" id="albumWaves">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="track-info">
+              <div class="track-name" id="trackName">Select a track</div>
+              <div class="track-category" id="trackCategory">Nature Sounds</div>
+            </div>
+            <div class="music-progress-bar">
+              <div class="music-progress-fill" id="musicProgressFill"></div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="music-controls glass-card">
+            <div class="mc-top">
+              <button class="mc-btn small" id="mcShuffle" title="Shuffle"><i class="fas fa-random"></i></button>
+              <button class="mc-btn small" id="mcLoop" title="Loop"><i class="fas fa-redo"></i></button>
+              <button class="mc-btn small" id="mcMute" title="Mute"><i class="fas fa-volume-up"></i></button>
+              <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="70" />
+            </div>
+            <div class="mc-main">
+              <button class="mc-btn" id="mcPrev"><i class="fas fa-step-backward"></i></button>
+              <button class="mc-btn play" id="mcPlay"><i class="fas fa-play" id="mcPlayIcon"></i></button>
+              <button class="mc-btn" id="mcNext"><i class="fas fa-step-forward"></i></button>
+            </div>
+          </div>
+
+          <!-- Playlists -->
+          <div class="playlists-container glass-card">
+            <h3 class="playlist-heading">Playlists</h3>
+            <div class="playlist-tabs" id="playlistTabs"></div>
+            <div class="track-list" id="trackList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STOPWATCH -->
+      <section class="panel" id="panel-stopwatch">
+        <div class="panel-header">
+          <h2 class="panel-title"><i class="fas fa-stopwatch"></i> Stopwatch</h2>
+        </div>
+        <div class="stopwatch-wrapper glass-card">
+          <div class="sw-display" id="swDisplay">00:00:00.000</div>
+          <div class="sw-controls">
+            <button class="sw-btn secondary" id="swReset"><i class="fas fa-redo"></i> Reset</button>
+            <button class="sw-btn primary" id="swStart"><i class="fas fa-play"></i> Start</button>
+            <button class="sw-btn secondary" id="swLap"><i class="fas fa-flag"></i> Lap</button>
+          </div>
+          <div class="sw-laps" id="swLaps"></div>
+        </div>
+      </section>
+
+      <!-- COUNTDOWN TIMER -->
+      <section class="panel" id="panel-countdown">
+        <div class="panel-header">
+          <h2 class="panel-title"><i class="fas fa-hourglass-half"></i> Countdown Timer</h2>
+        </div>
+        <div class="countdown-wrapper glass-card">
+          <div class="cd-preset-btns">
+            <button class="cd-preset" data-minutes="10">10 min</button>
+            <button class="cd-preset" data-minutes="20">20 min</button>
+            <button class="cd-preset" data-minutes="30">30 min</button>
+            <button class="cd-preset" data-minutes="60">1 hour</button>
+          </div>
+          <div class="cd-custom">
+            <div class="cd-input-group">
+              <input type="number" id="cdHours" min="0" max="23" value="0" placeholder="HH"/>
+              <span>:</span>
+              <input type="number" id="cdMinutes" min="0" max="59" value="0" placeholder="MM"/>
+              <span>:</span>
+              <input type="number" id="cdSeconds" min="0" max="59" value="0" placeholder="SS"/>
+            </div>
+            <button class="cd-set-btn" id="cdSet">Set</button>
+          </div>
+          <div class="cd-display" id="cdDisplay">00:00:00</div>
+          <div class="cd-controls">
+            <button class="sw-btn secondary" id="cdReset"><i class="fas fa-redo"></i> Reset</button>
+            <button class="sw-btn primary" id="cdStart"><i class="fas fa-play"></i> Start</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TODO LIST -->
+      <section class="panel" id="panel-todo">
+        <div class="panel-header">
+          <h2 class="panel-title"><i class="fas fa-check-circle"></i> To-Do List</h2>
+          <div class="todo-stats-summary">
+            <span id="todoCount">0 tasks</span>
+          </div>
+        </div>
+        <div class="todo-wrapper">
+          <div class="todo-add glass-card">
+            <input type="text" id="todoInput" placeholder="Add a new task..." maxlength="120" />
+            <select id="todoPriority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+            <button id="todoAdd"><i class="fas fa-plus"></i> Add</button>
+          </div>
+          <div class="todo-filters glass-card">
+            <button class="todo-filter active" data-filter="all">All</button>
+            <button class="todo-filter" data-filter="active">Active</button>
+            <button class="todo-filter" data-filter="done">Done</button>
+            <button class="todo-clear" id="todoClearDone">Clear Done</button>
+          </div>
+          <div class="todo-list" id="todoList"></div>
+        </div>
+      </section>
+
+      <!-- STICKY NOTES -->
+      <section class="panel" id="panel-notes">
+        <div class="panel-header">
+          <h2 class="panel-title"><i class="fas fa-sticky-note"></i> Sticky Notes</h2>
+          <button class="ctrl-btn" id="addNoteBtn"><i class="fas fa-plus"></i> New Note</button>
+        </div>
+        <div class="notes-grid" id="notesGrid"></div>
+      </section>
+
+      <!-- FORMULA BOOK -->
+      <section class="panel" id="panel-formulas">
+        <div class="panel-header">
+          <h2 class="panel-title"><i class="fas fa-flask"></i> Formula Book</h2>
+          <div class="formula-search-wrap">
+            <i class="fas fa-search"></i>
+            <input type="text" id="formulaSearch" placeholder="Search formulas..." />
+          </div>
+        </div>
+        <div class="formula-tabs" id="formulaTabs"></div>
+        <div class="formula-content glass-card" id="formulaContent"></div>
+      </section>
+
+      <!-- UNIT CONVERTER -->
+      <section class="panel" id="panel-converter">
+        <div class="panel-header">
+          <h2 class="panel-title"><i class="fas fa-exchange-alt"></i> Unit Converter</h2>
+        </div>
+        <div class="converter-wrapper">
+          <div class="converter-cats glass-card" id="converterCats"></div>
+          <div class="converter-main glass-card" id="converterMain">
+            <div class="conv-input-group">
+              <input type="number" id="convInput" placeholder="Enter value..." />
+              <select id="convFromUnit"></select>
+            </div>
+            <div class="conv-arrow"><i class="fas fa-arrow-right"></i></div>
+            <div class="conv-input-group">
+              <input type="number" id="convOutput" placeholder="Result" readonly />
+              <select id="convToUnit"></select>
+            </div>
+            <button class="conv-swap-btn" id="convSwap"><i class="fas fa-exchange-alt"></i> Swap</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDY TRACKER -->
+      <section class="panel" id="panel-tracker">
+        <div class="panel-header">
+          <h2 class="panel-title"><i class="fas fa-chart-line"></i> Study Tracker</h2>
+        </div>
+        <div class="tracker-wrapper">
+          <div class="tracker-cards">
+            <div class="tracker-card glass-card">
+              <div class="tc-icon">📅</div>
+              <div class="tc-val" id="todayHours">0h 0m</div>
+              <div class="tc-label">Today</div>
+            </div>
+            <div class="tracker-card glass-card">
+              <div class="tc-icon">📆</div>
+              <div class="tc-val" id="weekHours">0h</div>
+              <div class="tc-label">This Week</div>
+            </div>
+            <div class="tracker-card glass-card">
+              <div class="tc-icon">🗓️</div>
+              <div class="tc-val" id="monthHours">0h</div>
+              <div class="tc-label">This Month</div>
+            </div>
+            <div class="tracker-card glass-card">
+              <div class="tc-icon">🔥</div>
+              <div class="tc-val" id="studyStreak">0</div>
+              <div class="tc-label">Day Streak</div>
+            </div>
+          </div>
+          <div class="tracker-goal glass-card">
+            <div class="tg-header">
+              <span>Daily Goal</span>
+              <div class="tg-input-group">
+                <input type="number" id="dailyGoalInput" min="1" max="24" value="8" />
+                <span>hours</span>
+                <button id="setGoalBtn"><i class="fas fa-check"></i></button>
+              </div>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" id="goalProgress"></div>
+            </div>
+            <div class="tg-pct" id="goalPct">0% of daily goal</div>
+          </div>
+          <div class="tracker-log glass-card">
+            <div class="tl-header">
+              <span>Log Study Session</span>
+            </div>
+            <div class="tl-inputs">
+              <input type="number" id="logHours" min="0" max="24" value="1" placeholder="Hours"/>
+              <input type="number" id="logMinutes" min="0" max="59" value="0" placeholder="Minutes"/>
+              <input type="text" id="logSubject" placeholder="Subject (optional)"/>
+              <button id="logStudyBtn"><i class="fas fa-plus"></i> Log</button>
+            </div>
+          </div>
+          <div class="tracker-history glass-card">
+            <div class="th-header">Recent Sessions</div>
+            <div class="th-list" id="studyLogList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CALENDAR -->
+      <section class="panel" id="panel-calendar">
+        <div class="panel-header">
+          <h2 class="panel-title"><i class="fas fa-calendar-alt"></i> Calendar & Planner</h2>
+        </div>
+        <div class="calendar-wrapper">
+          <div class="calendar-grid glass-card">
+            <div class="cal-nav">
+              <button id="calPrev"><i class="fas fa-chevron-left"></i></button>
+              <span id="calMonthYear"></span>
+              <button id="calNext"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="cal-weekdays">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span>
+              <span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div class="cal-days" id="calDays"></div>
+          </div>
+          <div class="planner-section glass-card">
+            <div class="planner-header">
+              <span>📋 Study Planner — <span id="plannerDate">Select a date</span></span>
+            </div>
+            <div class="planner-input">
+              <input type="text" id="plannerInput" placeholder="Add event or study task..." />
+              <button id="plannerAdd"><i class="fas fa-plus"></i></button>
+            </div>
+            <div class="planner-list" id="plannerList"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ============================================================ -->
+    <!-- RIGHT SIDEBAR -->
+    <!-- ============================================================ -->
+    <aside class="sidebar sidebar-right glass-panel" id="sidebarRight">
+
+      <!-- Motivational Quote Card -->
+      <div class="motivate-card glass-card" id="motivateCard">
+        <div class="motivate-icon">✨</div>
+        <p class="motivate-text" id="motivateText">Loading...</p>
+        <span class="motivate-author" id="motivateAuthor">— Author</span>
+        <div class="motivate-actions">
+          <button class="motivate-refresh" id="motivateRefresh" title="New Quote">
+            <i class="fas fa-sync-alt"></i> New Quote
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="quick-stats glass-card">
+        <h3 class="qs-title">📊 Quick Stats</h3>
+        <div class="qs-row">
+          <div class="qs-item">
+            <i class="fas fa-tasks"></i>
+            <span class="qs-val" id="qsTasks">0</span>
+            <span class="qs-label">Tasks</span>
+          </div>
+          <div class="qs-item">
+            <i class="fas fa-sticky-note"></i>
+            <span class="qs-val" id="qsNotes">0</span>
+            <span class="qs-label">Notes</span>
+          </div>
+          <div class="qs-item">
+            <i class="fas fa-clock"></i>
+            <span class="qs-val" id="qsPomodoros">0</span>
+            <span class="qs-label">Pomodoros</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekly Chart -->
+      <div class="weekly-chart glass-card">
+        <h3 class="wc-title">📈 Weekly Study (hrs)</h3>
+        <div class="chart-bars" id="chartBars"></div>
+        <div class="chart-labels" id="chartLabels"></div>
+      </div>
+
+      <!-- Focus Mode -->
+      <div class="focus-mode-card glass-card">
+        <h3 class="fm-title">🎯 Focus Mode</h3>
+        <p class="fm-desc">Enable full concentration mode — hides distractions.</p>
+        <button class="fm-btn" id="focusModeBtn"><i class="fas fa-eye-slash"></i> Enter Focus Mode</button>
+      </div>
+
+      <!-- Keyboard Shortcuts -->
+      <div class="shortcuts-card glass-card">
+        <h3 class="sc-title">⌨️ Keyboard Shortcuts</h3>
+        <div class="sc-list">
+          <div class="sc-item"><kbd>0-9</kbd> <span>Numbers</span></div>
+          <div class="sc-item"><kbd>+ − × /</kbd> <span>Operators</span></div>
+          <div class="sc-item"><kbd>Enter</kbd> <span>Calculate</span></div>
+          <div class="sc-item"><kbd>Backspace</kbd> <span>Delete</span></div>
+          <div class="sc-item"><kbd>Escape</kbd> <span>Clear</span></div>
+          <div class="sc-item"><kbd>Ctrl+H</kbd> <span>History</span></div>
+          <div class="sc-item"><kbd>Ctrl+C</kbd> <span>Copy Result</span></div>
+        </div>
+      </div>
+
+      <!-- App Info -->
+      <div class="app-info glass-card">
+        <div class="ai-logo">🌿</div>
+        <div class="ai-name">NaturaCalc Pro</div>
+        <div class="ai-version">v2.0 — Portfolio Edition</div>
+        <div class="ai-desc">Your Ultimate Student Study Companion</div>
+      </div>
+
+    </aside>
+
+  </div><!-- end .app-wrapper -->
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Focus Mode Overlay -->
+  <div class="focus-overlay" id="focusOverlay" style="display:none">
+    <div class="focus-content glass-card">
+      <div class="focus-header">
+        <h2>🎯 Focus Mode Active</h2>
+        <button id="exitFocus"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="focus-clock" id="focusClock">00:00:00</div>
+      <p>Stay focused. You got this! 💪</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
